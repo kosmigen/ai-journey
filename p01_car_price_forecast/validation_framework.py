@@ -1,7 +1,8 @@
 import numpy as np
 from typing import NamedTuple
+import matplotlib.pyplot as plt
 from data import get_car_data, DivideResult
-import pandas as pd
+import seaborn as sns
 
 class YData(NamedTuple):
     y_train: np.ndarray
@@ -123,3 +124,11 @@ if __name__ == "__main__":
     # print(f"根据计算后的权重得到的预测值 {y_pred}")
     # print(f"真实值 {deal_data.y_train}")
     print(f"真实值与预测值的差值：{deal_data.y_train - y_pred}，差值平均值：{(deal_data.y_train - y_pred).mean()}")
+    plt.figure(figsize=(8, 5))
+
+    sns.histplot(deal_data.y_train, color='blue', alpha=0.5, bins=50, label='Actual')
+    sns.histplot(y_pred, color='red', alpha=0.5, bins=50, label='Predicted')
+    plt.xlabel('log(1 + MSRP)')
+    plt.legend()
+    plt.tight_layout()
+    plt.show()
